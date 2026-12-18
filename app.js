@@ -926,6 +926,8 @@ function render(){
   bindMealButtons(app);
   if(after) after();
   $$(".main-nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + path));
+  const barHref = (path === "/menu" || path === "/meal-prep" || path === "/qr-poster") ? "#/menu" : "#" + path;
+  $$(".mobile-bar a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === barHref));
   refreshIcons();
   window.scrollTo({top:0,behavior:"instant"});
 }
