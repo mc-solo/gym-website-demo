@@ -1,7 +1,8 @@
 # Brave Wellness and Excellency Center Demo
 
 Static demo for a gym website with a dynamic QR meal-prep menu and admin panel.
-Built to show a client two design directions before the real build.
+This deploy is Design Set A only, Volt Dark Performance. The dedicated QR
+menu deploy is a separate project.
 
 Live demo target: https://mc-solo.github.io/gym-website-demo/
 
@@ -17,18 +18,12 @@ All brand names, prices, trainers, schedule entries and meals are sample content
 Replace them with real gym content, real contact details and licensed or client
 photos before launch. Demo contact buttons do not use a real phone number.
 
-## Design sets
+## Design
 
-Use the A/B switcher in the header. The choice is saved in local storage.
-
-- Set A, Volt Dark Performance: near-black background, volt lime accent, bold
-  condensed headings, sharp cards. Best for strength and bodybuilding energy.
-- Set B, Clean Fresh Wellness: warm off-white background, deep green and
-  apricot accents, rounded cards, friendly headings. Best for beginners and
-  fresh meal-prep trust.
-
-For the final site, pick one set only so the brand stays consistent and cheap
-to maintain.
+Set A, Volt Dark Performance: near-black background, volt lime accent, bold
+condensed headings, sharp cards. Kept simple and elegant with generous
+spacing, one clear action per section, restrained badges and Lucide icons
+throughout. No emoji icons.
 
 ## Pages and functionality
 
@@ -69,7 +64,7 @@ flowchart LR
 ## Files
 
 - `index.html` page shell, header, footer, mobile quick bar.
-- `styles.css` both design sets and responsive layout.
+- `styles.css` Volt Dark design, Lucide icon sizing and responsive layout.
 - `app.js` sample data, hash routing, menu logic and admin demo state.
 - `qr-menu.svg` scannable QR code for the menu URL above.
 - `.nojekyll` tells GitHub Pages to serve files as they are.

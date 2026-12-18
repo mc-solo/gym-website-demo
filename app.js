@@ -79,9 +79,13 @@ const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const etb = n => Number(n).toLocaleString("en-US") + " ETB";
+const icon = (name, cls="") => `<i data-lucide="${name}" class="icon ${cls}" aria-hidden="true"></i>`;
+function refreshIcons(){ if(window.lucide) window.lucide.createIcons(); }
 function toast(msg){
-  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
-  $("#toastRoot").appendChild(t); setTimeout(() => t.remove(), 3400);
+  const t = document.createElement("div"); t.className = "toast";
+  t.innerHTML = icon("check-circle-2") + "<span></span>";
+  t.querySelector("span").textContent = msg;
+  $("#toastRoot").appendChild(t); refreshIcons(); setTimeout(() => t.remove(), 3400);
 }
 function todayName(){ return DAYS[(new Date().getDay() + 6) % 7]; }
 
@@ -128,7 +132,7 @@ function planCard(p){
     ${p.best ? '<span class="best-tag">BEST VALUE</span>' : ""}
     <h3>${esc(p.name)}</h3>
     <div class="price">${etb(p.price)} <small>/ month sample</small></div>
-    <ul>${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    <ul>${p.features.map(f => `<li>${icon("check")}<span>${esc(f)}</span></li>`).join("")}</ul>
     <div class="spacer" style="flex:1"></div>
     <a class="btn ${p.best ? "btn-primary" : "btn-ghost"} btn-block" href="#/join?plan=${encodeURIComponent(p.name)}">Join ${esc(p.name)}</a>
   </article>`;
@@ -166,11 +170,11 @@ function viewHome(){
   <section class="section"><div class="wrap">
     ${sectionHead("Start with your goal","What are you training for?","Tap a goal. We route you to the right program and meals.")}
     <div class="grid grid-4">
-      ${[["🔥","Lose Weight","Fat Loss Circuit plus low calorie meals.","#/programs?goal=Weight%20Loss"],
-         ["💪","Build Muscle","Strength coaching plus high protein meals.","#/programs?goal=Strength"],
-         ["⚡","Get Fit","Conditioning classes for every level.","#/programs?goal=Cardio"],
-         ["🎯","Train With a Coach","One to one personal training.","#/trainers"]]
-        .map(g => `<a class="card goal-card" href="${g[3]}"><div class="goal-icon">${g[0]}</div><h3>${g[1]}</h3><p class="muted">${g[2]}</p><b>Explore →</b></a>`).join("")}
+      ${[["flame","Lose Weight","Fat Loss Circuit plus low calorie meals.","#/programs?goal=Weight%20Loss"],
+         ["dumbbell","Build Muscle","Strength coaching plus high protein meals.","#/programs?goal=Strength"],
+         ["zap","Get Fit","Conditioning classes for every level.","#/programs?goal=Cardio"],
+         ["target","Train With a Coach","One to one personal training.","#/trainers"]]
+        .map(g => `<a class="card goal-card" href="${g[3]}"><div class="goal-icon">${icon(g[0])}</div><h3>${g[1]}</h3><p class="muted">${g[2]}</p><b class="explore-link">Explore ${icon("arrow-right")}</b></a>`).join("")}
     </div>
   </div></section>
 
@@ -390,6 +394,7 @@ function renderMenuGrid(){
   $("#menuEmpty").innerHTML = list.length ? "" :
     `<div class="empty-state"><h3>Nothing matches</h3><p>Try another search, category or goal. Sold out items stay visible so you know what returns tomorrow.</p></div>`;
   bindMealButtons(grid);
+  refreshIcons();
 }
 function bindMenu(){
   const search = $("#menuSearch");
@@ -419,7 +424,7 @@ function openMeal(id){
   $("#modalRoot").innerHTML = `
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="${esc(m.name)} details">
-      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <button class="modal-close" id="modalClose" aria-label="Close">${icon("x")}</button>
       <img class="hero-img" src="${esc(m.img)}" alt="${esc(m.name)}" onerror="this.onerror=null;this.src=IMG_FALLBACK">
       <div class="modal-body">
         <span class="badge ${m.available ? "badge-ok" : "badge-out"}">${m.available ? "Available" : "Sold Out"}</span>
@@ -445,6 +450,7 @@ function openMeal(id){
   $("#modalClose").addEventListener("click", close);
   $("#modalClose2").addEventListener("click", close);
   $("#modalBackdrop").addEventListener("click", e => { if(e.target.id === "modalBackdrop") close(); });
+  refreshIcons();
 }
 function bindMealButtons(root=document){
   $$("[data-meal]", root).forEach(b => b.addEventListener("click", () => openMeal(b.dataset.meal)));
@@ -541,7 +547,7 @@ function bindJoin(){
     e.preventDefault();
     const data = new FormData(form);
     $("#joinCard").innerHTML = `<div class="success-box">
-      <div class="big-check">✓</div>
+      <div class="big-check">${icon("check")}</div>
       <h2>Request received, ${esc(data.get("name"))}.</h2>
       <p class="muted">Demo success state. Goal: ${esc(data.get("goal"))}. Preferred time: ${esc(data.get("time"))}.<br>
       In the final version, gym staff call or message ${esc(data.get("phone"))} to confirm the trial.</p>
@@ -611,8 +617,8 @@ function adminShell(active, title, body){
     <aside class="admin-side">
       <div class="eyebrow" style="padding:4px 13px">Admin Demo</div>
       ${links.map(l => `<a href="${l[1]}" class="${l[0]===active?"on":""}">${l[2]}</a>`).join("")}
-      <a href="#/menu">Preview Menu ↗</a>
-      <a href="#/qr-poster">QR Poster ↗</a>
+      <a href="#/menu">Preview Menu ${icon("arrow-up-right")}</a>
+      <a href="#/qr-poster">QR Poster ${icon("arrow-up-right")}</a>
     </aside>
     <div>
       <div class="eyebrow">Demo state only, saved in this browser</div>
@@ -689,6 +695,7 @@ function renderAdminItems(){
       toast(m.name + " deleted from demo menu.");
     }
   }));
+  refreshIcons();
 }
 function mealForm(m){
   const isEdit = Boolean(m);
@@ -784,6 +791,7 @@ function renderCategories(){
       categories.splice(Number(b.dataset.catDelete),1); persist(); renderCategories();
     }
   }));
+  refreshIcons();
 }
 function viewAdminQr(){
   return adminShell("qr","QR Code",`
@@ -928,6 +936,7 @@ function render(){
   bindMealButtons(app);
   if(after) after();
   $$(".main-nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + path));
+  refreshIcons();
   window.scrollTo({top:0});
 }
 window.addEventListener("hashchange", render);
