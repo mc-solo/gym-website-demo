@@ -1,5 +1,5 @@
 "use strict";
-/* Apex Fitness Demo. Static demo with hash routing and demo state.
+/* Brave Wellness and Excellency Center demo. Static demo with hash routing and demo state.
    Sample content only. Replace brand, prices, trainers, meals and contact
    details with real gym content before launch. */
 
@@ -95,7 +95,7 @@ $$("[data-theme-btn]").forEach(b => b.addEventListener("click", () => {
   setTheme(b.dataset.themeBtn);
   toast(b.dataset.themeBtn === "a" ? "Design Set A: Volt Dark Performance" : "Design Set B: Clean Fresh Wellness");
 }));
-setTheme(store.load("apexDemoTheme", "a") === "b" ? "b" : "a");
+setTheme("a");
 
 /* Mobile nav */
 const burger = $("#burger"), mainNav = $("#mainNav");
@@ -150,7 +150,7 @@ function viewHome(){
     <div class="hero-inner"><div class="wrap">
       <div class="eyebrow" style="color:#d9f99d">Sample gym in Addis Ababa</div>
       <h1>Train hard.<br>Eat <span class="hl">smart.</span><br>Stay consistent.</h1>
-      <p>Programs, coaches, clear membership prices and healthy meal prep you can open with one QR scan. Demo content, ready to replace with the real gym.</p>
+      <p>Programs, coaches, clear membership prices and healthy meal prep you can open with one QR scan. Demo content for Brave Wellness and Excellency Center, ready to replace with real prices, trainers and meals.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#/join">Book a Trial</a>
         <a class="btn btn-ghost" href="#/menu">View Meal Menu</a>
@@ -356,7 +356,7 @@ function viewMenu(){
   const goals = ["All goals","High Protein","Weight Loss","Muscle Gain","Vegetarian"];
   return `
   <section class="page-hero" style="padding-bottom:0"><div class="wrap">
-    <div class="eyebrow">QR Menu · Apex Fitness Demo</div>
+    <div class="eyebrow">QR Menu · Brave Wellness and Excellency Center</div>
     <h1 style="font-size:clamp(2.1rem,5vw,3.4rem)">Meal Menu</h1>
     <p class="lead">Available food with images, ETB prices, calories and protein. Sample menu, updated live from the admin demo.</p>
     ${settings.bannerOn ? `<div class="banner">${esc(settings.banner)}</div>` : ""}
@@ -584,7 +584,7 @@ function viewPrivacy(){
 function viewQrPoster(){
   return `<section class="poster-wrap">
     <div class="poster">
-      <div class="eyebrow">Apex Fitness Demo</div>
+      <div class="eyebrow">Brave Wellness and Excellency Center</div>
       <h1 style="font-size:2.6rem">Scan for<br>Meal Menu</h1>
       <p class="muted">Healthy meals with images, ETB prices, calories and protein.</p>
       <div class="qr-box"><img src="qr-menu.svg" alt="QR code linking to the demo meal menu"></div>

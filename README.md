@@ -1,4 +1,4 @@
-# Apex Fitness Demo
+# Brave Wellness and Excellency Center Demo
 
 Static demo for a gym website with a dynamic QR meal-prep menu and admin panel.
 Built to show a client two design directions before the real build.
