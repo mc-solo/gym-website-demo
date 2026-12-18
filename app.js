@@ -11,7 +11,7 @@ const IMG = {
   dark: "https://www.become.amsterdam/images/hero-bg.png"
 };
 
-const IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314532d'/%3E%3Cstop offset='1' stop-color='%23a3e635'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ctext x='400' y='310' font-family='Arial' font-size='42' font-weight='900' fill='white' text-anchor='middle'%3EBRAVE WELLNESS DEMO%3C/text%3E%3C/svg%3E";
+const IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314532d'/%3E%3Cstop offset='1' stop-color='%23a3e635'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ctext x='400' y='310' font-family='Arial' font-size='42' font-weight='900' fill='white' text-anchor='middle'%3EBRAVE WELLNESS%3C/text%3E%3C/svg%3E";
 
 const SAMPLE_MEALS = [
   {id:1,name:"Grilled Chicken Protein Bowl",category:"High Protein",goals:["High Protein","Muscle Gain"],price:450,calories:620,protein:48,carbs:52,fat:18,tags:["Bestseller"],available:true,featured:true,img:"https://cdn.foodishtalk.com/images/featured_image_row_5_8fa1d818-57.jpg",desc:"Grilled chicken, quinoa and roasted vegetables.",ingredients:"Chicken breast, quinoa, broccoli, peppers, cherry tomato, herbs.",allergens:"None listed in sample. Confirm before launch."},
@@ -34,26 +34,29 @@ const PROGRAMS = [
   {name:"Muscle Building",goal:"Strength",who:"Members chasing size and strength",intensity:"High",duration:"75 min",days:"Mon to Sat",img:IMG.dark,desc:"Structured hypertrophy training with coach checks."},
   {name:"Cardio Conditioning",goal:"Cardio",who:"All fitness levels",intensity:"Medium",duration:"40 min",days:"Daily",img:IMG.floor,desc:"Bike, rower, treadmill and sled work at your pace."},
   {name:"Mobility and Stretch",goal:"Mobility",who:"Desk workers and lifters",intensity:"Low",duration:"40 min",days:"Wed, Sun",img:IMG.hero,desc:"Hips, shoulders, spine and breathing work."},
-  {name:"Personal Training",goal:"Personal Training",who:"Fast results with one coach",intensity:"Custom",duration:"60 min",days:"By appointment",img:IMG.dark,desc:"One to one coaching, nutrition guidance and accountability."}
+  {name:"Personal Training",goal:"Personal Training",who:"Fast results with one coach",intensity:"Custom",duration:"60 min",days:"By appointment",img:IMG.dark,desc:"One to one coaching, nutrition guidance and accountability."},
+  {name:"Yoga Flow",goal:"Mind Wellness",who:"All levels, no experience needed",intensity:"Low",duration:"60 min",days:"Mon, Thu, Sat",img:IMG.hero,desc:"Gentle movement, balance and calm breathing to reset body and mind."},
+  {name:"Meditation and Breathwork",goal:"Mind Wellness",who:"Anyone who wants less stress",intensity:"Low",duration:"45 min",days:"Tue, Fri",img:IMG.floor,desc:"Guided meditation and breathing practice for focus and calm."},
+  {name:"Recovery and Stretch",goal:"Mind Wellness",who:"Lifters, runners and desk workers",intensity:"Low",duration:"50 min",days:"Wed, Sun",img:IMG.dark,desc:"Slow stretching and recovery work so you train again, fresher."}
 ];
 
 const TRAINERS = [
   {name:"Sample Coach One",role:"Strength Coach",spec:"Strength",img:"https://internationalhealth24.com/wp-content/uploads/2023/07/fitness-trainer-1-1.jpg",line:"Sample bio. Loves heavy squats and simple plans.",cert:"Certification to be added"},
   {name:"Sample Coach Two",role:"Fat Loss Coach",spec:"Weight Loss",img:"https://res.halfphoto.com/o/1765768811962687/woman_training_in_gym_setting.jpg",line:"Sample bio. Makes hard sessions feel friendly.",cert:"Certification to be added"},
   {name:"Sample Coach Three",role:"Muscle Building Coach",spec:"Muscle Gain",img:"https://www.ggfitness.hr/data/public/2021-02/kova2533.jpg",line:"Sample bio. Tracks every set, every week.",cert:"Certification to be added"},
-  {name:"Sample Coach Four",role:"Conditioning Coach",spec:"Cardio",img:"https://assets.cdn.filesafe.space/kTM3JM4iRPx32TGnG6oD/media/67b676235f4d69de3005d966.jpeg",line:"Sample bio. Short sessions, big engine.",cert:"Certification to be added"}
+  {name:"Sample Coach Four",role:"Mind Wellness Coach",spec:"Mind Wellness",img:"https://assets.cdn.filesafe.space/kTM3JM4iRPx32TGnG6oD/media/67b676235f4d69de3005d966.jpeg",line:"Sample bio. Yoga, breathwork and recovery.",cert:"Certification to be added"}
 ];
 
 const PLANS = [
-  {name:"Starter",price:2500,best:false,features:["Gym floor access","1 group class per week","Locker access","Sample plan, confirm price"]},
-  {name:"Pro",price:4000,best:true,features:["Gym floor access","Unlimited group classes","1 fitness assessment","Meal prep member discount","Sample plan, confirm price"]},
-  {name:"Elite PT",price:9000,best:false,features:["Everything in Pro","8 personal training sessions","Custom meal guidance","Priority coach support","Sample plan, confirm price"]}
+  {name:"Starter",price:2500,best:false,features:["The Gym floor access","1 group class per week","Mind Wellness intro session","Sample plan, confirm price"]},
+  {name:"Pro",price:4000,best:true,features:["The Gym floor access","Unlimited gym and Mind Wellness classes","1 fitness assessment","Brave Kitchen member discount","Sample plan, confirm price"]},
+  {name:"Elite PT",price:9000,best:false,features:["Everything in Pro","8 personal training sessions","Brave Kitchen meal guidance","Priority coach support","Sample plan, confirm price"]}
 ];
 
 const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 const SCHEDULE = {
-  Monday:[["6:00 AM","Strength Training","Sample Coach One"],["12:15 PM","Fat Loss Circuit","Sample Coach Two"],["5:30 PM","Muscle Building","Sample Coach Three"],["7:00 PM","Mobility and Stretch","Sample Coach Four"]],
-  Tuesday:[["6:00 AM","Cardio Conditioning","Sample Coach Four"],["12:15 PM","Strength Training","Sample Coach One"],["5:30 PM","Fat Loss Circuit","Sample Coach Two"],["7:00 PM","Muscle Building","Sample Coach Three"]],
+  Monday:[["6:00 AM","Strength Training","Sample Coach One"],["12:15 PM","Fat Loss Circuit","Sample Coach Two"],["5:30 PM","Muscle Building","Sample Coach Three"],["7:00 PM","Yoga Flow","Sample Coach Four"]],
+  Tuesday:[["6:00 AM","Meditation and Breathwork","Sample Coach Four"],["7:30 AM","Cardio Conditioning","Sample Coach Four"],["12:15 PM","Strength Training","Sample Coach One"],["5:30 PM","Fat Loss Circuit","Sample Coach Two"],["7:00 PM","Muscle Building","Sample Coach Three"]],
   Wednesday:[["6:00 AM","Muscle Building","Sample Coach Three"],["12:15 PM","Mobility and Stretch","Sample Coach Four"],["5:30 PM","Strength Training","Sample Coach One"],["7:00 PM","Fat Loss Circuit","Sample Coach Two"]],
   Thursday:[["6:00 AM","Fat Loss Circuit","Sample Coach Two"],["12:15 PM","Cardio Conditioning","Sample Coach Four"],["5:30 PM","Muscle Building","Sample Coach Three"],["7:00 PM","Strength Training","Sample Coach One"]],
   Friday:[["6:00 AM","Strength Training","Sample Coach One"],["12:15 PM","Muscle Building","Sample Coach Three"],["5:30 PM","Cardio Conditioning","Sample Coach Four"],["7:00 PM","Fat Loss Circuit","Sample Coach Two"]],
@@ -72,7 +75,7 @@ let categories = store.load("apexDemoCategoriesV1", null);
 if(!Array.isArray(categories) || !categories.length){
   categories = [...new Set(SAMPLE_MEALS.map(m => m.category))].map(name => ({name, visible:true}));
 }
-let settings = store.load("apexDemoSettingsV1", {phone:"Sample phone to be added",telegram:"Sample Telegram to be added",whatsapp:"Sample WhatsApp to be added",hours:"Open daily 5:00 AM to 10:00 PM",banner:"Today meals are ready at reception. Sample banner.",bannerOn:true});
+let settings = store.load("apexDemoSettingsV1", {phone:"Sample phone to be added",telegram:"Sample Telegram to be added",whatsapp:"Sample WhatsApp to be added",hours:"Open daily 5:00 AM to 10:00 PM",banner:"Today at The Brave Kitchen: meals are ready at reception.",bannerOn:true});
 function persist(){ store.save("apexDemoMealsV1", meals); store.save("apexDemoCategoriesV1", categories); store.save("apexDemoSettingsV1", settings); }
 
 const $ = (s, el=document) => el.querySelector(s);
@@ -113,7 +116,7 @@ mainNav.addEventListener("click", e => { if(e.target.tagName === "A") mainNav.cl
 function mealCard(m){
   return `<article class="card meal-card ${m.available ? "" : "soldout"}">
     <div class="img-wrap">
-      <img class="cover" src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy" onerror="this.onerror=null;this.src=IMG_FALLBACK">
+      <img class="cover" src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=IMG_FALLBACK">
       <span class="img-badge badge ${m.available ? "badge-ok" : "badge-out"}">${m.available ? "Available" : "Sold Out"}</span>
       <span class="img-price">${etb(m.price)}</span>
     </div>
@@ -121,7 +124,7 @@ function mealCard(m){
       <h3>${esc(m.name)}</h3>
       <p class="muted" style="margin:0">${esc(m.desc)}</p>
       <div class="macros"><span><b>${m.calories}</b> kcal</span><span><b>${m.protein}g</b> protein</span></div>
-      <div class="meta-row">${(m.tags||[]).map(t => `<span class="badge badge-tag">${esc(t)}</span>`).join("")}<span class="badge badge-sample">Sample</span></div>
+      ${(m.tags||[]).length ? `<div class="meta-row"><span class="badge badge-tag">${esc(m.tags[0])}</span></div>` : ""}
       <div class="spacer"></div>
       <button class="btn ${m.available ? "btn-primary" : "btn-soft"} btn-block" data-meal="${m.id}">${m.available ? "View and Order" : "View Details"}</button>
     </div>
@@ -147,71 +150,55 @@ function pageHero(eyebrow, title, lead){
 /* Views */
 function viewHome(){
   const featured = meals.filter(m => m.featured).slice(0,3);
-  const today = SCHEDULE[todayName()] || [];
   return `
   <section class="hero">
     <img class="hero-bg" src="${IMG.hero}" alt="" onerror="this.remove()">
     <div class="hero-inner"><div class="wrap">
-      <div class="eyebrow" style="color:#d9f99d">Sample gym in Addis Ababa</div>
-      <h1>Train hard.<br>Eat <span class="hl">smart.</span><br>Stay consistent.</h1>
-      <p>Programs, coaches, clear membership prices and healthy meal prep you can open with one QR scan. Demo content for Brave Wellness and Excellency Center, ready to replace with real prices, trainers and meals.</p>
+      <div class="eyebrow" style="color:#d9f99d">Brave Wellness and Excellency Center</div>
+      <h1>Train.<br>Breathe.<br>Eat <span class="hl">well.</span></h1>
+      <p>The Gym, Mind Wellness and The Brave Kitchen. One place for strength, calm and healthy food.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#/join">Book a Trial</a>
-        <a class="btn btn-ghost" href="#/menu">View Meal Menu</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><b>From ${etb(PLANS[0].price)}</b><span>per month, sample price</span></div>
-        <div class="hero-stat"><b>${today.length} classes today</b><span>${todayName()} schedule</span></div>
-        <div class="hero-stat"><b>QR Menu</b><span>food, price, protein in seconds</span></div>
+        <a class="btn btn-ghost" href="#/menu">Brave Kitchen Menu</a>
       </div>
     </div></div>
   </section>
 
   <section class="section"><div class="wrap">
-    ${sectionHead("Start with your goal","What are you training for?","Tap a goal. We route you to the right program and meals.")}
-    <div class="grid grid-4">
-      ${[["flame","Lose Weight","Fat Loss Circuit plus low calorie meals.","#/programs?goal=Weight%20Loss"],
-         ["dumbbell","Build Muscle","Strength coaching plus high protein meals.","#/programs?goal=Strength"],
-         ["zap","Get Fit","Conditioning classes for every level.","#/programs?goal=Cardio"],
-         ["target","Train With a Coach","One to one personal training.","#/trainers"]]
-        .map(g => `<a class="card goal-card" href="${g[3]}"><div class="goal-icon">${icon(g[0])}</div><h3>${g[1]}</h3><p class="muted">${g[2]}</p><b class="explore-link">Explore ${icon("arrow-right")}</b></a>`).join("")}
+    ${sectionHead("Our services","Three ways to feel your best","")}
+    <div class="grid grid-3">
+      ${[["dumbbell","The Gym","Strength, cardio, classes and personal training.","#/programs","View Programs"],
+         ["leaf","Mind Wellness","Yoga, meditation, breathwork and recovery.","#/programs?goal=Mind%20Wellness","Explore Mind Wellness"],
+         ["utensils","The Brave Kitchen","Healthy meals and meal prep, open with one QR scan.","#/meal-prep","Open Brave Kitchen"]]
+        .map(g => `<a class="card goal-card service-card" href="${g[3]}"><div class="goal-icon">${icon(g[0])}</div><h3>${g[1]}</h3><p class="muted">${g[2]}</p><b class="explore-link">${g[4]} ${icon("arrow-right")}</b></a>`).join("")}
     </div>
   </div></section>
 
   <section class="section section-alt"><div class="wrap">
-    ${sectionHead("Programs","Popular programs","Sample programs. Real class names and coaches replace these at launch.",'<a class="btn btn-ghost btn-sm" href="#/programs">All Programs</a>')}
-    <div class="grid grid-3">${PROGRAMS.slice(0,3).map(programCard).join("")}</div>
+    ${sectionHead("Programs","Popular programs","",'<a class="btn btn-ghost btn-sm" href="#/programs">All Programs</a>')}
+    <div class="grid grid-3">${[PROGRAMS[0],PROGRAMS[6],PROGRAMS[1]].map(programCard).join("")}</div>
   </div></section>
 
-  <section class="section"><div class="wrap">
-    ${sectionHead("Today at the gym", todayName() + " schedule", "Sample timetable. Join buttons open a prefilled message in the final version.", '<a class="btn btn-ghost btn-sm" href="#/schedule">Full Schedule</a>')}
-    ${today.map(schedRow).join("")}
-  </div></section>
 
   <section class="section section-alt"><div class="wrap">
-    ${sectionHead("Meal prep","Featured meals today","Photo, price, calories and protein on every dish. Scan the QR in the gym or open the menu here.",'<a class="btn btn-primary btn-sm" href="#/menu">Open QR Menu</a>')}
+    ${sectionHead("The Brave Kitchen","Featured meals today","",'<a class="btn btn-primary btn-sm" href="#/menu">Open Menu</a>')}
     <div class="grid grid-3">${featured.map(mealCard).join("")}</div>
   </div></section>
 
   <section class="section"><div class="wrap">
-    ${sectionHead("Membership","Clear prices, no surprises","Sample prices in ETB. The real gym confirms plans, fees and terms before launch.",'<a class="btn btn-ghost btn-sm" href="#/membership">Compare Plans</a>')}
+    ${sectionHead("Membership","Clear prices, no surprises","One membership across The Gym, Mind Wellness and The Brave Kitchen. Sample prices in ETB.",'<a class="btn btn-ghost btn-sm" href="#/membership">Compare Plans</a>')}
     <div class="grid grid-3" style="margin-top:18px">${PLANS.map(planCard).join("")}</div>
   </div></section>
 
-  <section class="section section-alt"><div class="wrap">
-    ${sectionHead("Coaches","Meet the trainers","Sample coach profiles. Real photos, names and certifications replace these.",'<a class="btn btn-ghost btn-sm" href="#/trainers">All Trainers</a>')}
-    <div class="grid grid-4">${TRAINERS.map(trainerCard).join("")}</div>
-  </div></section>
 
   <section class="section"><div class="wrap">
     <div class="card" style="padding:36px;display:grid;gap:14px">
       <div class="eyebrow">Visit us</div>
       <h2>First visit is easy.</h2>
-      <p class="lead">Sample location in Addis Ababa. ${esc(settings.hours)}. Bring workout shoes and a towel. Staff confirm your trial by phone or message.</p>
+      <p class="lead">${esc(settings.hours)}. Bring workout shoes and a towel.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn-primary" href="#/join">Book a Trial</a>
         <a class="btn btn-ghost" href="#/contact">Location and Contact</a>
-        <a class="btn btn-soft" href="#/qr-poster">See QR Poster</a>
       </div>
     </div>
   </div></section>`;
@@ -219,7 +206,7 @@ function viewHome(){
 
 function programCard(p){
   return `<article class="card">
-    <img class="cover" src="${p.img}" alt="${esc(p.name)} sample photo" loading="lazy" onerror="this.onerror=null;this.src=IMG_FALLBACK">
+    <img class="cover" src="${p.img}" alt="${esc(p.name)} sample photo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=IMG_FALLBACK">
     <div class="card-body">
       <span class="badge badge-tag">${esc(p.goal)}</span>
       <h3 style="margin-top:10px">${esc(p.name)}</h3>
@@ -231,10 +218,10 @@ function programCard(p){
   </article>`;
 }
 function viewPrograms(params){
-  const goals = ["All","Strength","Weight Loss","Cardio","Mobility","Personal Training"];
+  const goals = ["All","Mind Wellness","Strength","Weight Loss","Cardio","Mobility","Personal Training"];
   const active = params.get("goal") || "All";
   const list = PROGRAMS.filter(p => active === "All" || p.goal === active);
-  return `${pageHero("Programs","Train with a plan","Filter by goal. Every program shows who it is for, intensity, duration and days, so beginners choose with confidence.")}
+  return `${pageHero("The Gym and Mind Wellness","Train, breathe, recover","Gym training and Mind Wellness in one schedule. Filter by what you need today.")}
   <section class="section" style="padding-top:26px"><div class="wrap">
     <div class="chip-row">${goals.map(g => `<a class="chip ${g===active?"on":""}" href="#/programs${g==="All"?"":"?goal="+encodeURIComponent(g)}">${g}</a>`).join("")}</div>
     <div class="grid grid-3">${list.map(programCard).join("")}</div>
@@ -270,7 +257,7 @@ function viewSchedule(params){
 
 function trainerCard(t){
   return `<article class="card">
-    <img class="cover cover-tall" src="${t.img}" alt="${esc(t.name)} sample photo" loading="lazy" onerror="this.onerror=null;this.src=IMG_FALLBACK">
+    <img class="cover cover-tall" src="${t.img}" alt="${esc(t.name)} sample photo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=IMG_FALLBACK">
     <div class="card-body">
       <span class="badge badge-tag">${esc(t.spec)}</span>
       <h3 style="margin-top:10px">${esc(t.name)}</h3>
@@ -293,7 +280,7 @@ function viewTrainers(params){
 }
 
 function viewMembership(){
-  return `${pageHero("Membership","Clear prices in ETB","Three sample plans, best value highlighted. Real prices, joining fees and freeze terms are confirmed by the gym before launch.")}
+  return `${pageHero("Membership","Clear prices in ETB","Sample plans with access across The Gym, Mind Wellness and The Brave Kitchen. Real prices and terms are confirmed before launch.")}
   <section class="section" style="padding-top:36px"><div class="wrap">
     <div class="grid grid-3">${PLANS.map(planCard).join("")}</div>
     <h2 style="margin:52px 0 18px">Compare plans</h2>
@@ -303,7 +290,8 @@ function viewMembership(){
       <tr><td>Group classes</td><td>1 per week</td><td>Unlimited</td><td>Unlimited</td></tr>
       <tr><td>Fitness assessment</td><td>No</td><td>Yes</td><td>Yes</td></tr>
       <tr><td>Personal training</td><td>No</td><td>No</td><td>8 sessions</td></tr>
-      <tr><td>Meal prep discount</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Mind Wellness classes</td><td>Intro session</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr><td>Brave Kitchen discount</td><td>No</td><td>Yes</td><td>Yes</td></tr>
     </table></div>
     <h2 style="margin:52px 0 18px">Membership questions</h2>
     ${faqItems([
@@ -319,13 +307,13 @@ function faqItems(items){
 
 function viewMealPrep(){
   const featured = meals.filter(m => m.featured).slice(0,3);
-  return `${pageHero("Meal Prep","Healthy food, ready at the gym","Meal prep for members: high protein, weight loss and muscle gain options with price, calories and protein on every dish. Sample menu.")}
+  return `${pageHero("The Brave Kitchen","Healthy food, ready when you are","Fresh meals and meal prep by Brave Wellness: price, calories and protein on every dish. Sample menu.")}
   <section class="section" style="padding-top:26px"><div class="wrap">
     <div class="grid grid-3">
-      ${[["1","Scan","Scan the QR code at reception or on the table."],
-         ["2","Choose","Filter by goal and compare price, calories and protein."],
-         ["3","Order or Pick Up","Send the prefilled message or ask at reception."]]
-        .map(s => `<div class="card goal-card"><div class="goal-icon">${s[0]}</div><h3>${s[1]}</h3><p class="muted">${s[2]}</p></div>`).join("")}
+      ${[["qr-code","Scan","Scan the QR code at reception or on the table."],
+         ["utensils","Choose","Filter by goal and compare price, calories and protein."],
+         ["message-circle","Order or Pick Up","Send the prefilled message or ask at reception."]]
+        .map(s => `<div class="card goal-card"><div class="goal-icon">${icon(s[0])}</div><h3>${s[1]}</h3><p class="muted">${s[2]}</p></div>`).join("")}
     </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin:30px 0">
       <a class="btn btn-primary" href="#/menu">Open QR Menu</a>
@@ -360,9 +348,9 @@ function viewMenu(){
   const goals = ["All goals","High Protein","Weight Loss","Muscle Gain","Vegetarian"];
   return `
   <section class="page-hero" style="padding-bottom:0"><div class="wrap">
-    <div class="eyebrow">QR Menu · Brave Wellness and Excellency Center</div>
-    <h1 style="font-size:clamp(2.1rem,5vw,3.4rem)">Meal Menu</h1>
-    <p class="lead">Available food with images, ETB prices, calories and protein. Sample menu, updated live from the admin demo.</p>
+    <div class="eyebrow">The Brave Kitchen · QR Menu</div>
+    <h1 style="font-size:clamp(2.1rem,5vw,3.4rem)">Brave Kitchen Menu</h1>
+    <p class="lead">Available food with images, ETB prices, calories and protein. Sample menu.</p>
     ${settings.bannerOn ? `<div class="banner">${esc(settings.banner)}</div>` : ""}
   </div></section>
   <div class="menu-sticky"><div class="wrap">
@@ -390,6 +378,7 @@ function renderMenuGrid(){
   const grid = $("#menuGrid"); if(!grid) return;
   const list = filteredMeals();
   grid.innerHTML = list.map(mealCard).join("");
+  grid.classList.remove("grid-fade"); void grid.offsetWidth; grid.classList.add("grid-fade");
   $("#menuCount").textContent = list.length + " meal" + (list.length === 1 ? "" : "s") + " shown. Sample prices in ETB.";
   $("#menuEmpty").innerHTML = list.length ? "" :
     `<div class="empty-state"><h3>Nothing matches</h3><p>Try another search, category or goal. Sold out items stay visible so you know what returns tomorrow.</p></div>`;
@@ -457,16 +446,15 @@ function bindMealButtons(root=document){
 }
 
 function viewAbout(params){
-  const tabs = ["All","Gym Floor","Classes","Trainers","Meal Prep"];
+  const tabs = ["All","Gym Floor","Classes","Mind Wellness","Brave Kitchen"];
   const active = params.get("tab") || "All";
   const photos = [
     {tab:"Gym Floor",img:IMG.hero,label:"Gym floor, sample photo"},
     {tab:"Gym Floor",img:IMG.floor,label:"Training floor, sample photo"},
     {tab:"Classes",img:IMG.dark,label:"Class area, sample photo"},
-    {tab:"Trainers",img:TRAINERS[0].img,label:"Coach portrait, sample photo"},
-    {tab:"Trainers",img:TRAINERS[1].img,label:"Coach training, sample photo"},
-    {tab:"Meal Prep",img:meals[0].img,label:"Meal prep bowl, sample photo"},
-    {tab:"Meal Prep",img:meals[9].img,label:"Protein smoothie, sample photo"}
+    {tab:"Mind Wellness",img:IMG.hero,label:"Mind Wellness space, sample photo"},
+    {tab:"Brave Kitchen",img:meals[0].img,label:"Brave Kitchen bowl, sample photo"},
+    {tab:"Brave Kitchen",img:meals[9].img,label:"Protein smoothie, sample photo"}
   ].filter(p => active === "All" || p.tab === active);
   return `${pageHero("About","A gym that feels serious and welcoming","Sample story and gallery. Real facility photos, equipment list and member stories replace this at launch, with permission.")}
   <section class="section" style="padding-top:26px"><div class="wrap">
@@ -474,14 +462,14 @@ function viewAbout(params){
       <img src="${IMG.floor}" alt="Gym floor sample photo onerror="this.onerror=null;this.src=IMG_FALLBACK"> style="border-radius:var(--card-radius);aspect-ratio:4/3;object-fit:cover;width:100%">
       <div>
         <div class="eyebrow">Our approach</div>
-        <h2>Coaching, clear prices, real food.</h2>
-        <p class="muted">The demo story: members get a program that fits their goal, a schedule they can actually follow, and meal prep that matches their training. The real gym story, founding year and equipment list go here.</p>
+        <h2>Train, breathe, eat well.</h2>
+        <p class="muted">Three services in one place: The Gym for training, Mind Wellness for calm and recovery, and The Brave Kitchen for healthy food. The real story and equipment list go here.</p>
         <a class="btn btn-primary" href="#/join">Start With a Trial</a>
       </div>
     </div>
     <div class="chip-row">${tabs.map(t => `<a class="chip ${t===active?"on":""}" href="#/about${t==="All"?"":"?tab="+encodeURIComponent(t)}">${t}</a>`).join("")}</div>
     <div class="grid grid-3">${photos.map(p => `
-      <figure class="card" style="margin:0"><img class="cover" src="${p.img}" alt="${esc(p.label)}" loading="lazy" onerror="this.onerror=null;this.src=IMG_FALLBACK">
+      <figure class="card" style="margin:0"><img class="cover" src="${p.img}" alt="${esc(p.label)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=IMG_FALLBACK">
       <figcaption class="card-body muted">${esc(p.label)}</figcaption></figure>`).join("")}
     </div>
   </div></section>`;
@@ -527,7 +515,7 @@ function viewJoin(params){
         <label class="field"><span>Your goal</span>
           <select name="goal" required>
             <option value="">Choose a goal</option>
-            <option>Lose Weight</option><option>Build Muscle</option><option>Get Fit</option><option>Personal Training</option>
+            <option>Lose Weight</option><option>Build Muscle</option><option>Get Fit</option><option>Mind Wellness</option><option>Personal Training</option>
           </select></label>
         <label class="field"><span>Plan or program</span><input type="text" name="interest" value="${esc(plan || program)}" placeholder="Trial, Pro plan, Strength Training..."></label>
         <label class="field"><span>Preferred time</span>
@@ -552,7 +540,7 @@ function bindJoin(){
       <p class="muted">Demo success state. Goal: ${esc(data.get("goal"))}. Preferred time: ${esc(data.get("time"))}.<br>
       In the final version, gym staff call or message ${esc(data.get("phone"))} to confirm the trial.</p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
-        <a class="btn btn-primary" href="#/menu">View Meal Menu</a>
+        <a class="btn btn-primary" href="#/menu">Brave Kitchen Menu</a>
         <a class="btn btn-ghost" href="#/schedule">See Schedule</a>
       </div>
     </div>`;
@@ -561,7 +549,7 @@ function bindJoin(){
 }
 
 function viewFaq(){
-  return `${pageHero("FAQ","Questions, answered","Sample answers. The gym confirms trial, payment, freeze and meal pickup rules before launch.")}
+  return `${pageHero("FAQ","Questions, answered","Sample answers. Trial, payment, freeze and Brave Kitchen pickup rules are confirmed before launch.")}
   <section class="section" style="padding-top:26px"><div class="wrap">
     <h2 style="margin-bottom:16px">Membership</h2>
     ${faqItems([
@@ -569,10 +557,11 @@ function viewFaq(){
       ["How do I pay?","Payment methods are confirmed at launch. Online payment is phase 2."],
       ["Can I freeze my plan?","Freeze and cancellation terms are published here once the gym provides them."]
     ])}
-    <h2 style="margin:36px 0 16px">Classes and Meal Prep</h2>
+    <h2 style="margin:36px 0 16px">Mind Wellness and Brave Kitchen</h2>
     ${faqItems([
       ["What should I bring to my first class?","Workout shoes, a towel and water. Arrive a few minutes early for your first visit."],
-      ["How does the QR menu work?","Scan the QR code in the gym, filter by goal, check price, calories and protein, then order or ask at reception."],
+      ["What is Mind Wellness?","Yoga, meditation, breathwork and recovery sessions. Beginners are welcome, no experience needed."],
+      ["How does the Brave Kitchen QR menu work?","Scan the QR code in the gym, filter by goal, check price, calories and protein, then order or ask at reception."],
       ["What if a meal is sold out?","Sold out meals stay visible with a Sold Out badge, so you know what returns when it is prepared again."],
       ["Can prices change?","Yes. Admin updates the menu and the same printed QR code keeps working. No reprinting."]
     ])}
@@ -590,14 +579,14 @@ function viewPrivacy(){
 function viewQrPoster(){
   return `<section class="poster-wrap">
     <div class="poster">
-      <div class="eyebrow">Brave Wellness and Excellency Center</div>
-      <h1 style="font-size:2.6rem">Scan for<br>Meal Menu</h1>
-      <p class="muted">Healthy meals with images, ETB prices, calories and protein.</p>
+      <div class="eyebrow">The Brave Kitchen</div>
+      <h1 style="font-size:2.6rem">Scan for<br>the Menu</h1>
+      <p class="muted">By Brave Wellness and Excellency Center. Healthy meals with ETB prices, calories and protein.</p>
       <div class="qr-box"><img src="qr-menu.svg" alt="QR code linking to the demo meal menu"></div>
       <p class="poster-url">${MENU_URL}</p>
       <p class="muted">Point your phone camera at the code. No app needed.</p>
       <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
-        <a class="btn btn-primary" href="qr-menu.svg" download="brave-wellness-menu-qr.svg">Download QR SVG</a>
+        <a class="btn btn-primary" href="qr-menu.svg" download="brave-kitchen-menu-qr.svg">Download QR SVG</a>
         <button class="btn btn-ghost" onclick="window.print()">Print Poster</button>
         <a class="btn btn-soft" href="#/menu">Open Menu</a>
       </div>
@@ -933,11 +922,12 @@ function render(){
       </div></div></div></section>`;
 
   app.innerHTML = html;
+  app.classList.remove("view-enter"); void app.offsetWidth; app.classList.add("view-enter");
   bindMealButtons(app);
   if(after) after();
   $$(".main-nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + path));
   refreshIcons();
-  window.scrollTo({top:0});
+  window.scrollTo({top:0,behavior:"instant"});
 }
 window.addEventListener("hashchange", render);
 render();

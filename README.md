@@ -1,6 +1,10 @@
 # Brave Wellness and Excellency Center Demo
 
-Static demo for a gym website with a dynamic QR meal-prep menu and admin panel.
+Static demo for Brave Wellness and Excellency Center, built around its
+three main services: The Gym (training), Mind Wellness (yoga, meditation,
+breathwork, recovery) and The Brave Kitchen (healthy meals and meal prep
+with a dynamic QR menu and admin panel). No top demo ribbon, sample note
+lives in the footer only, to keep it less cluttered.
 This deploy is Design Set A only, Volt Dark Performance. The dedicated QR
 menu deploy is a separate project.
 
@@ -20,22 +24,29 @@ photos before launch. Demo contact buttons do not use a real phone number.
 
 ## Design
 
-Set A, Volt Dark Performance: near-black background, volt lime accent, bold
-condensed headings, sharp cards. Kept simple and elegant with generous
-spacing, one clear action per section, restrained badges and Lucide icons
-throughout. No emoji icons.
+Set A, Volt Dark Performance with Liquid Glass: near-black, volt lime as
+the single accent, warm white text. Following Apple HIG Materials, glass
+(translucent blur plus saturate, bright edge highlight, soft shadow) sits
+only on floating controls: header, sticky menu bar, mobile bottom bar,
+modal sheet and toast. Content cards stay solid-ish for smooth scrolling.
+Short transitions only, transform and opacity, 160 to 280ms, with
+prefers-reduced-motion and prefers-reduced-transparency fallbacks.
+Lucide icons throughout, no emoji icons.
 
 ## Pages and functionality
 
-- Home: hero offer, goal cards, today schedule, featured meals, membership
-  preview, trainers, visit call to action.
-- Programs: goal filter with intensity, duration and days.
+- Home: short hero naming the three services, elegant 3 services section
+  (The Gym, Mind Wellness, The Brave Kitchen), popular programs including
+  Mind Wellness, featured Brave Kitchen meals, membership, visit CTA.
+- Programs: The Gym and Mind Wellness programs, filter includes Mind
+  Wellness (Yoga Flow, Meditation and Breathwork, Recovery and Stretch).
 - Schedule: day tabs with today first, program and trainer filters.
 - Trainers: specialty filter and personal training enquiry links.
-- Membership: three sample plans, comparison table and FAQ.
-- Meal Prep: how QR ordering works and featured dishes.
-- QR Menu: search, sticky category chips, goal filters, available only toggle,
-  sort by price, protein, calories or featured, meal detail sheet with
+- Membership: three sample plans across gym, Mind Wellness and Brave
+  Kitchen, comparison table and FAQ.
+- The Brave Kitchen (route `#/meal-prep`): how QR ordering works and
+  featured dishes.
+- QR Menu: search, sticky category chips, meal detail sheet with
   ingredients, allergens and macros.
 - About and Gallery: sample story and filterable photo gallery.
 - Contact and Visit: sample location, hours and demo contact buttons.
